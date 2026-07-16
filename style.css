@@ -1,0 +1,125 @@
+:root {
+    --bg-dark-green: #0d2818;
+    --card-green: #164a2c;
+    --accent-green: #2ecc71;
+    --text-light: #ecf0f1;
+    --danger-red: #e74c3c;
+    --warning-yellow: #f1c40f;
+    --nav-bg: #081a0f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark-green);
+    color: var(--text-light);
+    display: flex; flex-direction: column; align-items: center;
+}
+
+/* Navbar & Sidebar */
+.navbar { width: 100%; background-color: var(--nav-bg); padding: 1rem 2rem; display: flex; justify-content: flex-start; gap: 1.5rem; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5); margin-bottom: 2rem; }
+.nav-brand { font-size: 1.5rem; font-weight: bold; color: var(--accent-green); cursor: pointer; transition: opacity 0.3s; }
+.nav-brand:hover { opacity: 0.8; }
+.hamburger-btn { background: transparent; color: var(--accent-green); border: none; font-size: 2rem; cursor: pointer; transition: transform 0.3s; }
+.hamburger-btn:hover { transform: scale(1.1); }
+
+.sidebar { height: 100%; width: 250px; position: fixed; z-index: 1000; top: 0; left: -250px; background-color: #06120b; overflow-x: hidden; transition: left 0.4s ease; padding-top: 60px; box-shadow: 5px 0 15px rgba(0,0,0,0.6); display: flex; flex-direction: column; }
+.sidebar.open { left: 0; }
+.sidebar .close-btn { position: absolute; top: 10px; right: 25px; font-size: 36px; color: var(--accent-green); text-decoration: none; transition: 0.3s; }
+.sidebar .close-btn:hover { color: #fff; }
+.side-btn { background: transparent; color: var(--text-light); border: none; padding: 15px 20px; text-align: left; font-size: 1.1rem; cursor: pointer; transition: 0.3s; border-left: 4px solid transparent; }
+.side-btn:hover { background-color: rgba(46, 204, 113, 0.1); }
+.side-btn.active { color: var(--accent-green); font-weight: bold; border-left: 4px solid var(--accent-green); background-color: rgba(46, 204, 113, 0.05); }
+
+/* Container & Form Grid */
+.container { width: 100%; max-width: 1000px; background-color: var(--card-green); padding: 2rem; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); margin-bottom: 2rem; }
+h1, h2 { text-align: center; color: var(--accent-green); margin-bottom: 1.5rem; }
+
+/* --- Gaya Tombol Kategori (Kapsul) --- */
+.category-toggle {
+    display: flex;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 6px;
+    border-radius: 50px;
+    margin: 0 auto 2rem auto;
+    width: 100%;
+    max-width: 500px; /* Agar tombolnya tidak terlalu memanjang */
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Sembunyikan bulatan radio bawaan browser */
+.category-toggle input[type="radio"] {
+    display: none; 
+}
+
+/* Gaya default untuk opsi (saat tidak dipilih) */
+.category-toggle .toggle-btn {
+    flex: 1;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #95a5a6;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+/* Gaya opsi SAAT DIPILIH (Menyala Hijau) */
+.category-toggle input[type="radio"]:checked + .toggle-btn {
+    background-color: var(--accent-green);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+    transform: scale(1.02); /* Sedikit membesar agar terlihat jelas */
+}
+
+/*Susunan form sekarang berderet vertikal kebawah */
+.form-grid { display: flex; flex-direction: column; gap: 1rem; }
+/*Gaya tombol download exel*/
+.btn-export {
+    background-color: 1e8449;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 0.9rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+.btn-export:hover {
+    background-color: #145a32;
+}
+
+
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+label { font-weight: 600; font-size: 0.9rem; color: #bdc3c7;}
+input, textarea { width: 100%; padding: 10px; border: none; border-radius: 6px; background-color: #e8f5e9; color: #2c3e50; font-size: 1rem; }
+input:focus, textarea:focus { outline: 2px solid var(--accent-green); }
+
+button[type="submit"] { width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease; }
+.btn-submit { background-color: var(--accent-green); color: #fff; margin-top: 15px; }
+.btn-submit:hover { background-color: #27ae60; }
+
+/* Dashboard */
+.dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.card { background-color: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 8px; text-align: center; border-left: 5px solid var(--accent-green); transition: transform 0.3s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.card h3 { font-size: 1.1rem; color: #bdc3c7; margin-bottom: 0.5rem; }
+.card p { font-size: 2.5rem; font-weight: bold; color: var(--accent-green); }
+
+/* Tables & Search */
+.search-box { margin-bottom: 1.5rem; }
+.search-box input { background-color: rgba(255, 255, 255, 0.1); color: var(--text-light); border: 1px solid var(--accent-green); }
+.search-box input::placeholder { color: #bdc3c7; }
+.table-title { color: #f1c40f; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;}
+.table-wrapper { overflow-x: auto; margin-bottom: 2rem; background-color: rgba(255, 255, 255, 0.05); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; }
+th { background-color: rgba(0, 0, 0, 0.4); color: var(--accent-green); font-weight: bold; }
+tr:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+.action-btns { display: flex; gap: 8px; }
+.btn-edit { border:none; border-radius: 4px; background-color: var(--warning-yellow); color: #333; padding: 6px 10px; cursor: pointer; font-weight: bold;}
+.btn-delete { border:none; border-radius: 4px; background-color: var(--danger-red); color: #fff; padding: 6px 10px; cursor: pointer; font-weight: bold;}

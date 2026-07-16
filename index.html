@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Personil Penerbangan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Menu Navigasi Atas -->
+    <nav class="navbar">
+        <button class="hamburger-btn" onclick="toggleSidebar()">☰</button>
+        <div class="nav-brand" onclick="switchMenu('dashboard')">Data</div>
+    </nav>
+
+    <!-- Sidebar Menu Samping -->
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="close-btn" onclick="toggleSidebar()">×</a>
+        <button class="side-btn" id="btnDashboard" onclick="switchMenu('dashboard')">📊 Dashboard</button>
+        <button class="side-btn" id="btnInput" onclick="switchMenu('input')">📝 Input</button>
+        <button class="side-btn" id="btnData" onclick="switchMenu('data')">🗂️ Data</button>
+    </div>
+
+    <!-- 1. Bagian Dashboard -->
+    <div class="container section" id="sectionDashboard">
+        <h1>Dashboard Analitik</h1>
+        <div class="dashboard-cards">
+            <div class="card">
+                <h3>Total Personil</h3>
+                <p id="totalPersonil">0</p>
+            </div>
+            <div class="card">
+                <h3>Total Penerbang</h3>
+                <p id="totalPenerbang">0</p>
+            </div>
+            <div class="card">
+                <h3>Total Non Penerbang</h3>
+                <p id="totalNonPenerbang">0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Bagian Form Input -->
+    <div class="container section" id="sectionInput" style="display: none;">
+        <h1>Input Data Personil</h1>
+        <form id="personnelForm">
+            <input type="hidden" id="editIndex" value="-1">
+            
+            <!-- Pilihan Kategori (Tampilan Kapsul Modern) -->
+            <div class="category-toggle">
+                <input type="radio" name="kategori" id="catPenerbang" value="Penerbang" checked onchange="toggleFormFields()">
+                <label for="catPenerbang" class="toggle-btn"> Penerbang</label>
+
+                <input type="radio" name="kategori" id="catNonPenerbang" value="Non Penerbang" onchange="toggleFormFields()">
+                <label for="catNonPenerbang" class="toggle-btn"> Non Penerbang</label>
+            </div>
+
+            <!-- Grid Form (2 Kolom) -->
+            <div class="form-grid">
+                <div class="form-group"><label>Nama</label><input type="text" id="nama" required></div>
+                <div class="form-group"><label>Pangkat</label><input type="text" id="pangkat" required></div>
+                <div class="form-group"><label>NRP</label><input type="text" id="nrp" required></div>
+                <div class="form-group"><label>Jabatan</label><input type="text" id="jabatan" required></div>
+                <div class="form-group"><label>Satuan</label><input type="text" id="satuan" required></div>
+                <div class="form-group"><label>Kualifikasi</label><input type="text" id="kualifikasi"></div>
+                
+                <div class="form-group"><label>Type Rating 1</label><input type="text" id="typeRating1"></div>
+                <div class="form-group only-penerbang"><label>Jam Terbang 1</label><input type="number" id="jamTerbang1" value="0" min="0"></div>
+                
+                <div class="form-group"><label>Type Rating 2</label><input type="text" id="typeRating2"></div>
+                <div class="form-group only-penerbang"><label>Jam Terbang 2</label><input type="number" id="jamTerbang2" value="0" min="0"></div>
+                
+                <div class="form-group"><label>Type Rating 3</label><input type="text" id="typeRating3"></div>
+                <div class="form-group only-penerbang"><label>Jam Terbang 3</label><input type="number" id="jamTerbang3" value="0" min="0"></div>
+                
+                <div class="form-group only-penerbang"><label>Expired Medex</label><input type="date" id="expiredMedex"></div>
+            </div>
+
+            <div class="form-group" style="margin-top: 10px;">
+                <label>Keterangan</label>
+                <textarea id="keterangan" rows="2"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Simpan Data</button>
+        </form>
+    </div>
+
+    <!-- 3. Bagian Tabel Data -->
+    <div class="container section" id="sectionData" style="display: none; max-width: 100%;">
+        <h2>Daftar Personil</h2>
+        
+        <div class="search-box" style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input style="flex: 1;" type="text" id="searchInput" placeholder="🔍 Cari nama, nrp, pangkat, satuan..." oninput="searchData()">
+            <button class="btn-export" onclick="exportToExcel()">📥 Download Excel</button>
+        </div>
+
+        <!-- Tabel Penerbang -->
+        <h3 class="table-title">🛩️ Data Penerbang</h3>
+        <div class="table-wrapper">
+            <table id="tablePenerbang">
+                <thead>
+                    <tr>
+                        <th>No</th><th>Nama</th><th>Pangkat</th><th>NRP</th><th>Jabatan</th><th>Satuan</th><th>Kualifikasi</th>
+                        <th>Type R. 1</th><th>JT 1</th><th>Type R. 2</th><th>JT 2</th><th>Type R. 3</th><th>JT 3</th>
+                        <th>Exp Medex</th><th>Keterangan</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyPenerbang"></tbody>
+            </table>
+        </div>
+
+        <!-- Tabel Non Penerbang -->
+        <h3 class="table-title" style="margin-top: 2rem;">🧑‍🔧 Data Non Penerbang</h3>
+        <div class="table-wrapper">
+            <table id="tableNonPenerbang">
+                <thead>
+                    <tr>
+                        <th>No</th><th>Nama</th><th>Pangkat</th><th>NRP</th><th>Jabatan</th><th>Satuan</th><th>Kualifikasi</th>
+                        <th>Type R. 1</th><th>Type R. 2</th><th>Type R. 3</th><th>Keterangan</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyNonPenerbang"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
